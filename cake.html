@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="maroon-cream">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2A0711">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:title" content="A Little Birthday Story">
+  <meta property="og:description" content="A personal birthday surprise made with love.">
+  <title>Make a birthday wish</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="assets/birthday.svg">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/global.css">
+  <noscript><style>body.story-pending main { visibility: visible !important; }</style></noscript>
+  <script src="js/story-data.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/storage.js"></script>
+  <script defer src="js/navigation.js"></script>
+  <script defer src="js/experience.js"></script>
+</head>
+
+<body class="cake-page story-pending" data-page="cake">
+  <main class="cake-scene">
+    <a class="journey-back" href="photo-gallery.html" data-back="photo-gallery.html">← Your gallery</a>
+    <header class="story-heading cake-heading">
+      <p class="eyebrow">A LITTLE MAGIC, MADE JUST FOR YOU</p>
+      <h1 id="cake-title">Baking something <em>special...</em></h1>
+      <p id="cake-instruction">The birthday kitchen is getting ready.</p>
+    </header>
+    <div id="cake-stage" class="cake-stage" aria-label="An animated chocolate birthday cake">
+      <div class="cake-glow"></div>
+      <div class="cake-plate"></div>
+      <div class="cake" id="birthday-cake">
+        <div class="cake-layer cake-bottom"></div>
+        <div class="cake-layer cake-top"></div>
+        <div class="icing-drip"></div>
+        <div class="cake-decoration"><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="candles" class="candles"></div>
+      </div>
+      <div class="cake-sparkles" aria-hidden="true">✦　✧　✦　✧　✦</div>
+    </div>
+    <button id="blow-button" class="button button-primary blow-button" type="button" hidden>Make a wish &amp; blow out
+      the candles! <span>✦</span></button>
+    <section id="birthday-reveal" class="birthday-reveal" hidden>
+      <p class="eyebrow">THIS WHOLE DAY IS FOR YOU</p>
+      <h2 id="birthday-message">Happy Birthday! 🎉🎂❤️</h2>
+      <p>May this next trip around the sun be your brightest yet.</p>
+      <button class="button button-glow" data-next="final.html" type="button">One last little thing
+        <span>→</span></button>
+    </section>
+    <div id="celebration-layer" class="celebration-layer" aria-hidden="true"></div>
+  </main>
+  <script src="js/first-paint.js"></script>
+</body>
+
+</html>
