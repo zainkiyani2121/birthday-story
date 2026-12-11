@@ -93,7 +93,8 @@
       }
       button.disabled = false;
       if (!canContinue) {
-        showError("welcome-error", "This birthday surprise is unavailable right now. Please try again later.");
+        console.error("Birthday story unavailable: no valid exported story or locally saved story was found.");
+        showError("welcome-error", "The birthday story is no longer available. Save it again on creator.html, then try again.");
         return;
       }
       showError("welcome-error", "");
@@ -672,8 +673,11 @@
   };
 
   function applyStory(story) {
+    const beginButton = page === "welcome" ? document.getElementById("begin-button") : null;
+    if (beginButton) beginButton.disabled = true;
     if (!window.BirthdayStore.validate(story)) {
-      showLoadError("This birthday surprise is unavailable right now. Please try again later.");
+      console.error("Birthday story data is missing or invalid. For GitHub Pages, js/story-data.js must contain the exported window.BIRTHDAY_STORY object.");
+      showLoadError("Birthday story data is missing or invalid. Replace js/story-data.js with your Export for hosting file, then redeploy.");
       window.clearTimeout(pendingFailsafe);
       window.BirthdayBoot.reveal();
       return;
@@ -683,6 +687,7 @@
     } else if (startByPage[page]) {
       refreshCurrentPage = startByPage[page](story);
     }
+    if (beginButton) beginButton.disabled = false;
     window.clearTimeout(pendingFailsafe);
     body.classList.remove("story-pending", "leaving", "fade-out");
   }
@@ -691,13 +696,17 @@
     try {
       return window.BirthdayStore.load().then(applyStory).catch(function (error) {
         console.error("Could not load the birthday story.", error);
-        showLoadError("This birthday surprise is unavailable right now. Please try again later.");
+        showLoadError(window.location.protocol === "file:"
+          ? "Story storage is unavailable when opening this file directly. Open the site through a local server, or replace js/story-data.js with the hosting export."
+          : "The birthday story could not be loaded. Check the browser console for details and try again.");
         window.clearTimeout(pendingFailsafe);
         window.BirthdayBoot.reveal();
       });
     } catch (error) {
       console.error("Could not load the birthday story.", error);
-      showLoadError("This birthday surprise is unavailable right now. Please try again later.");
+      showLoadError(window.location.protocol === "file:"
+        ? "Story storage is unavailable when opening this file directly. Open the site through a local server, or replace js/story-data.js with the hosting export."
+        : "The birthday story could not be loaded. Check the browser console for details and try again.");
       window.clearTimeout(pendingFailsafe);
       window.BirthdayBoot.reveal();
       return Promise.resolve();

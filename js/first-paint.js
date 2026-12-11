@@ -102,7 +102,7 @@
   }
 
   function applyFallbackContent() {
-    setFallback("welcome-name", "Birthday star");
+    if (body.dataset.page !== "welcome") setFallback("welcome-name", "Birthday star");
     setFallback("letter-recipient", "Birthday star");
     setFallback("cover-recipient", "Birthday star");
     setFallback("cover-wisher", "someone who loves you");

@@ -113,8 +113,8 @@
 
     return Boolean(
       story &&
-      typeof story.birthdayName === "string" &&
-      typeof story.wisherName === "string" &&
+      typeof story.birthdayName === "string" && story.birthdayName.trim() &&
+      typeof story.wisherName === "string" && story.wisherName.trim() &&
       typeof story.secretCode === "string" && story.secretCode.trim() &&
       Array.isArray(story.letterPages) &&
       story.letterPages.every(function (page) { return typeof page === "string" && page.trim(); }) &&
@@ -146,7 +146,7 @@
       return validateStory(window.BIRTHDAY_STORY);
     },
     hasStory: async function () {
-      if (this.isPublished() || this.bootstrap()) return true;
+      if (this.isPublished()) return true;
       const story = await withStore("readonly", function (store) { return store.get(STORY_KEY); });
       return validateStory(story);
     },
